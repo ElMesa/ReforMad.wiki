@@ -83,3 +83,34 @@ Make sure there's at least one dyno running
 $ cd $REFORMAD_HOME
 $ heroku ps:scale web=1    #Here web references Procfile "web:" line (the web process)
 ```
+Include Bower install on deploy through npm post install script
+
+```bash
+$ cd $REFORMAD_HOME
+$ npm install bower --save
+```
+{
+  ...,
+  "scripts": {
+    ...
+    "postinstall": "node node_modules/bower/bin/bower install"
+  }
+}
+```
+
+/package.json
+```json
+{
+  ...,
+  "scripts": {
+    ...
+    "postinstall": "node node_modules/bower/bin/bower install"
+  }
+}
+```
+
+**DISCLAIMER**
+
+Grunt and Bower installed as standard dependencies, not as dev-depencies.
+
+That's not desirable for production, but for the sake simplicity is done that way
