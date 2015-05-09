@@ -6,13 +6,17 @@ Yeoman angular generator
 
 * [TODO] Put references to yeoman install and angular generator install
 
+```bash
     $ yo angular
+```
 
 Add git
 
 * [TODO] Put references to git install
 
+```bash
     $ git init
+```
 
 # DevSetup - Heroku
 Info sources:
@@ -21,7 +25,9 @@ Info sources:
 
 Add express to proyect
 
+```bash
     $ npm install express --save
+```
 
 Generate web serving with Express
 
