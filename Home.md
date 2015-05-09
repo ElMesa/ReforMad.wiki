@@ -73,6 +73,12 @@ Setup grunt config for heroku buildpack
 ```
 Make sure there's at least one dyno running
 
+* Info sources:
+
+    * http://stackoverflow.com/questions/9970151/heroku-error-h14-no-web-processes-running
+
+    * http://stackoverflow.com/questions/13011881/node-js-simple-app-not-working-on-heroku
+
 ```bash
 $ cd $REFORMAD_HOME
 $ heroku ps:scale web=1    #Here web references Procfile "web:" line (the web process)
