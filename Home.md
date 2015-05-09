@@ -88,15 +88,6 @@ Include Bower install on deploy through npm post install script
 ```bash
 $ cd $REFORMAD_HOME
 $ npm install bower --save
-```
-{
-  ...,
-  "scripts": {
-    ...
-    "postinstall": "node node_modules/bower/bin/bower install"
-  }
-}
-```
 
 /package.json
 ```json
