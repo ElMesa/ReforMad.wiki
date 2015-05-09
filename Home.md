@@ -90,6 +90,7 @@ $ cd $REFORMAD_HOME
 $ npm install bower --save
 
 /package.json
+
 ```json
 {
   ...,
