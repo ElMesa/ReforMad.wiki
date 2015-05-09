@@ -60,3 +60,14 @@ $ npm install grunt-cli --save-dev
 $ heroku config:add BUILDPACK_URL=https://github.com/mbuchetics/heroku-buildpack-node
 $ heroku config:set NODE_ENV=production
 ```
+
+Setup grunt config for heroku buildpack
+
+/Gruntfile
+```javascript
+  //...
+    grunt.registerTask('heroku:production',[
+    'build'
+  ]);
+  //...
+```
