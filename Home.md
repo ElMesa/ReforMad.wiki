@@ -1,18 +1,56 @@
 Welcome to the ReforMad wiki!
 
+# Create app
+
+Yeoman angular generator
+
+* [TODO] Put references to yeoman install and angular generator install
+
+    $ yo angular
+
+Add git
+
+* [TODO] Put references to git install
+
+    $ git init
+
 # DevSetup - Heroku
+Info sources:
+* http://www.sitepoint.com/deploying-yeomanangular-app-heroku/
+* https://github.com/heroku/node-js-getting-started
 
-From: http://www.sitepoint.com/deploying-yeomanangular-app-heroku/
+Add express to proyect
 
-    $ npm install gzippo express --save
+    $ npm install express --save
+
+Generate web serving with Express
 
 /web.js
 ```javascript
-  var gzippo = require('gzippo');
   var express = require('express');
   var app = express();
- 
-  app.use(express.logger('dev'));
-  app.use(gzippo.staticGzip("" + __dirname + "/dist"));
+
+  app.use(express.static(__dirname + '/dist')); 
   app.listen(process.env.PORT || 5000);
+```
+
+Tell heroku to launch the web server
+
+/Procfile
+
+    web: node web.js
+
+Add heroku grunt support
+
+* ¿Why? Yeoman angular builds the app with grunt, and specific setup is needed to use grunt
+
+* Info sources
+
+    * https://github.com/mbuchetics/heroku-buildpack-nodejs-grunt
+
+```bash
+$ cd $REFORMAD_HOME
+$ npm install grunt-cli --save-dev
+$ heroku config:add BUILDPACK_URL=https://github.com/mbuchetics/heroku-buildpack-node
+$ heroku config:set NODE_ENV=production
 ```
