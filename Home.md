@@ -71,3 +71,9 @@ Setup grunt config for heroku buildpack
   ]);
   //...
 ```
+Make sure there's at least one dyno running
+
+```bash
+$ cd $REFORMAD_HOME
+$ heroku ps:scale web=1    #Here web references Procfile "web:" line (the web process)
+```
